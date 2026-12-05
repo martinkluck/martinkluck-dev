@@ -1,0 +1,206 @@
+---
+import '../styles/global.css';
+
+interface Project {
+  name: string;
+  description: string;
+  tags: string[];
+  url?: string;
+  visibility: string;
+}
+
+const projects: Project[] = [
+  {
+    name: 'Tavern Bot',
+    description: 'Bot de Discord multipropósito en Go + SQLite con Gemini AI, partidas de rol, cumpleaños y panel de administración en Astro.',
+    tags: ['Go', 'Astro', 'SQLite', 'Gemini AI'],
+    visibility: 'Proyecto personal',
+  },
+  {
+    name: 'RealStatus',
+    description: 'Comparador en tiempo real de cotizaciones del Real Brasileño (BRL) construido con backend en Go y frontend en Astro.',
+    tags: ['Go', 'Astro'],
+    visibility: 'Privado',
+  },
+  {
+    name: 'Hardware Forge',
+    description: 'Diagnóstico de hardware multiplataforma, stress testing y optimización de perfiles de rendimiento.',
+    tags: ['Rust', 'GPUI'],
+    visibility: 'Privado',
+  },
+  {
+    name: 'Discord Birthday Bot',
+    description: 'Bot en Go para gestionar recordatorios y eventos de cumpleaños en servidores de Discord.',
+    tags: ['Go', 'Discord'],
+    url: 'https://github.com/martinkluck/discord-birthday-bot',
+    visibility: 'Público',
+  },
+  {
+    name: 'Automatic Schedule',
+    description: 'Herramienta en JavaScript para la generación automática de grillas y horarios.',
+    tags: ['JavaScript'],
+    url: 'https://github.com/martinkluck/automatic-schedule',
+    visibility: 'Público',
+  },
+  {
+    name: 'Diaconía',
+    description: 'Sitio web informativo estático enfocado en simplicidad, velocidad y accesibilidad.',
+    tags: ['HTML', 'CSS'],
+    url: 'https://github.com/martinkluck/diaconia',
+    visibility: 'Público',
+  },
+];
+
+const stackGroups = [
+  {
+    label: 'Backend & Sistemas',
+    items: ['Go', 'Node.js', 'TypeScript', 'Rust', 'PHP / Laravel', 'Ruby on Rails'],
+  },
+  {
+    label: 'Frontend',
+    items: ['Astro', 'Vue.js', 'React / Next.js', 'HTML5 / CSS3'],
+  },
+  {
+    label: 'Datos & Infra',
+    items: ['PostgreSQL', 'SQLite', 'MySQL', 'MongoDB', 'Docker', 'Git / GitHub'],
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Martin Gustavo Kluck — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Perfil profesional de Martin Gustavo Kluck, desarrollador Full-Stack en Buenos Aires, Argentina. Proyectos en Go, TypeScript, Node.js, Astro y Rust."
+    />
+    <link rel="canonical" href="https://martinkluck.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://martinkluck.dev/" />
+    <meta property="og:title" content="Martin Gustavo Kluck — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Desarrollador Full-Stack con más de 7 años de experiencia en backend y frontend."
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="identity">
+          <img
+            class="avatar"
+            src="https://avatars.githubusercontent.com/u/7407717?v=4"
+            alt="Martin Gustavo Kluck"
+            width="88"
+            height="88"
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <h1>Martin Gustavo Kluck</h1>
+            <p class="role">Full-Stack Developer · Buenos Aires, Argentina</p>
+          </div>
+        </div>
+
+        <p class="bio">
+          Desarrollador con más de 7 años de experiencia trabajando en backend y frontend. Me adapto con facilidad a distintos lenguajes y frameworks, combinando Go, Node.js, TypeScript y herramientas web modernas para construir aplicaciones rápidas y mantenibles. Cuando no estoy programando, disfruto de los videojuegos.
+        </p>
+
+        <nav class="links" aria-label="Enlaces de contacto">
+          <a
+            class="btn btn-primary"
+            href="https://www.linkedin.com/in/martin-gustavo-kluck/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            class="btn"
+            href="https://github.com/martinkluck"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            class="btn"
+            href="https://twitter.com/mgkluck"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X / Twitter
+          </a>
+          <a
+            class="btn"
+            href="https://www.twitch.tv/mgkluck"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Twitch
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Proyectos destacados</h2>
+          <div class="projects-grid">
+            {projects.map((p) => (
+              <article class="card">
+                <div>
+                  <div class="card-head">
+                    <h3>
+                      {p.url ? (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer">
+                          {p.name} ↗
+                        </a>
+                      ) : (
+                        p.name
+                      )}
+                    </h3>
+                    <span class="tag">{p.visibility}</span>
+                  </div>
+                  <p>{p.description}</p>
+                </div>
+                <div class="tags">
+                  {p.tags.map((t) => (
+                    <span class="tag">{t}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="stack-heading">
+          <h2 id="stack-heading">Stack y tecnologías</h2>
+          <div class="stack-groups">
+            {stackGroups.map((group) => (
+              <div class="stack-row">
+                <span class="stack-label">{group.label}</span>
+                <div class="tags">
+                  {group.items.map((item) => (
+                    <span class="tag">{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© {new Date().getFullYear()} Martin Gustavo Kluck</span>
+        <a href="https://github.com/martinkluck" target="_blank" rel="noopener noreferrer">
+          github.com/martinkluck
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>
