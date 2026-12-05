@@ -4,111 +4,135 @@ import '../styles/global.css';
 interface Project {
   name: string;
   description: string;
+  highlights?: string[];
+  primaryLang: string;
   tags: string[];
   url?: string;
   visibility: string;
+  layout: 'featured' | 'secondary' | 'compact';
 }
 
 interface Experience {
   company: string;
   role: string;
+  location: string;
   period: string;
+  current?: boolean;
   summary: string;
+  tech: string[];
 }
 
 const experiences: Experience[] = [
   {
     company: 'SOMOS YONT',
     role: 'Desarrollador de Back-end',
+    location: 'Buenos Aires y alrededores',
     period: 'Jun 2023 – Actualidad',
-    summary: 'Desarrollo backend y optimización de infraestructura, arquitectura de servicios y bases de datos en producción.',
+    current: true,
+    summary: 'Desarrollo de servicios backend y optimización continua de infraestructura, rendimiento y bases de datos en producción.',
+    tech: ['Go', 'Rust', 'Ruby on Rails', 'PostgreSQL', 'AWS'],
   },
   {
     company: 'Bitex',
     role: 'Desarrollador de Back-end',
+    location: 'Buenos Aires y alrededores',
     period: 'Ago 2022 – Dic 2022',
-    summary: 'Desarrollo de soluciones backend y APIs financieras utilizando Ruby on Rails y Node.js.',
+    summary: 'Desarrollo de soluciones backend y APIs para plataforma de activos digitales utilizando Ruby on Rails y Node.js.',
+    tech: ['Ruby on Rails', 'Node.js', 'APIs'],
   },
   {
     company: 'Blockchain.com',
     role: 'Ingeniero de Software',
+    location: 'Buenos Aires',
     period: 'Dic 2021 – May 2022',
-    summary: 'Mantenimiento evolutivo y creación de nuevas funcionalidades de plataforma en Kotlin.',
+    summary: 'Mantenimiento evolutivo y creación de nuevas funcionalidades para servicios de producto utilizando Kotlin.',
+    tech: ['Kotlin', 'Backend'],
   },
   {
     company: 'SeSocio by Blockchain.com',
     role: 'Full-Stack Developer',
+    location: 'Buenos Aires y alrededores',
     period: 'Oct 2019 – Abr 2022',
-    summary: 'Mantenimiento y desarrollo de nuevas funcionalidades end-to-end con Ruby on Rails y Vue.js.',
+    summary: 'Mantenimiento y desarrollo de nuevas funcionalidades de punta a punta para plataforma de inversiones con Ruby on Rails y Vue.js.',
+    tech: ['Ruby on Rails', 'Vue.js', 'SQL'],
   },
   {
     company: 'ABZ Diseño y Comunicación',
     role: 'Full-Stack Developer',
+    location: 'Buenos Aires y alrededores',
     period: 'May 2016 – Sep 2019',
-    summary: 'Desarrollo web en PHP (Laravel), ASP y JavaScript (Vue.js, jQuery) con MySQL, SQL Server y PostgreSQL.',
+    summary: 'Desarrollo de aplicaciones web en PHP, ASP y JavaScript con Laravel, Vue.js, jQuery y bases de datos relacionales.',
+    tech: ['PHP / Laravel', 'Vue.js', 'MySQL', 'SQL Server', 'PostgreSQL'],
   },
   {
     company: 'OSPERYH',
     role: 'Programador C#, JavaScript y SQL',
+    location: 'Buenos Aires',
     period: 'Ago 2015 – Abr 2016',
-    summary: 'Mantenimiento y desarrollo de módulos para el sistema de gestión Interacción ART.',
+    summary: 'Mantenimiento y desarrollo de nuevos módulos sobre el sistema de gestión Interacción ART.',
+    tech: ['C#', 'JavaScript', 'SQL'],
   },
 ];
 
 const projects: Project[] = [
   {
     name: 'Tavern Bot',
-    description: 'Bot de Discord multipropósito en Go + SQLite con Gemini AI, partidas de rol, cumpleaños y panel de administración en Astro.',
-    tags: ['Go', 'Astro', 'SQLite', 'Gemini AI'],
-    visibility: 'Proyecto personal',
+    description:
+      'Plataforma self-hosted para comunidades de Discord escrita en Go con SQLite, integración con Gemini AI y panel de administración en Astro.',
+    highlights: [
+      'Bot + API REST en un solo binario Go',
+      'Rol D&D (iniciativa, RSVP), AutoMod y cron',
+      'Panel Astro + OAuth2 desplegado en Dokploy',
+    ],
+    primaryLang: 'Go',
+    tags: ['Go', 'Astro', 'SQLite', 'Gemini AI', 'Docker'],
+    visibility: 'Proyecto destacado',
+    layout: 'featured',
   },
   {
     name: 'RealStatus',
-    description: 'Comparador en tiempo real de cotizaciones del Real Brasileño (BRL) construido con backend en Go y frontend en Astro.',
-    tags: ['Go', 'Astro'],
+    description:
+      'Comparador en tiempo real de cotizaciones del Real Brasileño (BRL) con backend en Go y frontend estático en Astro.',
+    primaryLang: 'Go',
+    tags: ['Go', 'Astro', 'Tiempo real'],
     visibility: 'Privado',
+    layout: 'secondary',
   },
   {
     name: 'Hardware Forge',
-    description: 'Diagnóstico de hardware multiplataforma, stress testing y optimización de perfiles de rendimiento.',
-    tags: ['Rust', 'GPUI'],
+    description:
+      'Herramienta multiplataforma de diagnóstico de hardware, stress testing y optimización de perfiles de rendimiento.',
+    primaryLang: 'Rust',
+    tags: ['Rust', 'GPUI', 'Sistemas'],
     visibility: 'Privado',
+    layout: 'secondary',
   },
   {
     name: 'Discord Birthday Bot',
-    description: 'Bot en Go para gestionar recordatorios y eventos de cumpleaños en servidores de Discord.',
+    description: 'Bot en Go para gestionar recordatorios y calendario de cumpleaños en servidores de Discord.',
+    primaryLang: 'Go',
     tags: ['Go', 'Discord'],
     url: 'https://github.com/martinkluck/discord-birthday-bot',
     visibility: 'Público',
+    layout: 'compact',
   },
   {
     name: 'Automatic Schedule',
-    description: 'Herramienta en JavaScript para la generación automática de grillas y horarios.',
+    description: 'Generación automática de grillas y horarios en JavaScript.',
+    primaryLang: 'JavaScript',
     tags: ['JavaScript'],
     url: 'https://github.com/martinkluck/automatic-schedule',
     visibility: 'Público',
+    layout: 'compact',
   },
   {
     name: 'Diaconía',
-    description: 'Sitio web informativo estático enfocado en simplicidad, velocidad y accesibilidad.',
-    tags: ['HTML', 'CSS'],
+    description: 'Sitio web informativo estático enfocado en claridad y velocidad de carga.',
+    primaryLang: 'HTML / CSS',
+    tags: ['HTML5', 'CSS3'],
     url: 'https://github.com/martinkluck/diaconia',
     visibility: 'Público',
-  },
-];
-
-const stackGroups = [
-  {
-    label: 'Backend & Sistemas',
-    items: ['Go', 'Rust', 'Ruby on Rails', 'Node.js', 'NestJS', 'TypeScript', 'Kotlin', 'PHP / Laravel'],
-  },
-  {
-    label: 'Frontend',
-    items: ['Astro', 'Vue.js', 'React / Next.js', 'HTML5 / CSS3'],
-  },
-  {
-    label: 'Infraestructura & Datos',
-    items: ['AWS', 'Docker', 'PostgreSQL', 'SQLite', 'MySQL', 'SQL Server', 'MongoDB', 'Git / GitHub / GitLab'],
+    layout: 'compact',
   },
 ];
 
@@ -151,7 +175,7 @@ const personSchema = {
     <title>Martin Gustavo Kluck — Backend &amp; DevOps Engineer</title>
     <meta
       name="description"
-      content="Perfil profesional de Martin Gustavo Kluck, Backend & DevOps Engineer con más de 11 años de experiencia en Go, Rust, Ruby on Rails, Node.js, AWS y bases de datos."
+      content="Perfil profesional de Martin Gustavo Kluck, Backend & DevOps Engineer con más de 11 años de experiencia en Go, Rust, Ruby on Rails, AWS y bases de datos."
     />
     <link rel="canonical" href="https://martinkluck.dev/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -160,127 +184,220 @@ const personSchema = {
     <meta property="og:title" content="Martin Gustavo Kluck — Backend & DevOps Engineer" />
     <meta
       property="og:description"
-      content="Backend & DevOps Engineer con más de 11 años de experiencia en infraestructura, bases de datos y desarrollo de software en Go, Rust, Ruby on Rails y TypeScript."
+      content="Backend & DevOps Engineer con más de 11 años de experiencia optimizando infraestructura, bases de datos y software en Go, Rust, Ruby on Rails y TypeScript."
     />
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/7407717?v=4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>
-    <div class="page">
-      <nav class="top-nav" aria-label="Navegación de secciones">
-        <a class="brand" href="#top">MK</a>
-        <div class="top-nav-links">
-          <a href="#experiencia">Experiencia</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#stack">Stack</a>
-          <a href="#educacion">Educación</a>
-        </div>
-      </nav>
-
-      <header id="top" class="hero">
-        <div class="identity">
-          <img
-            class="avatar"
-            src="https://avatars.githubusercontent.com/u/7407717?v=4"
-            alt="Martin Gustavo Kluck"
-            width="88"
-            height="88"
-            loading="eager"
-            decoding="async"
-          />
-          <div>
-            <h1>Martin Gustavo Kluck</h1>
-            <p class="role">Backend &amp; DevOps Engineer · Go, Rust, Ruby on Rails · Buenos Aires, Argentina</p>
-          </div>
-        </div>
-
-        <p class="bio">
-          Desarrollador con más de 11 años de experiencia (desde 2015) en ingeniería backend, infraestructura y desarrollo full-stack. Actualmente optimizo infraestructura, servicios y bases de datos en <strong>SOMOS YONT</strong>, luego de haber trabajado en fintech y plataformas de producto como Bitex, Blockchain.com y SeSocio. Fuera del código, me gustan los videojuegos y los proyectos de sistemas en Go y Rust.
-        </p>
-
-        <nav class="links" aria-label="Enlaces profesionales y redes">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Inicio">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>mk.dev</span>
+        </a>
+        <nav class="top-nav-links" aria-label="Secciones principales">
+          <a href="#experiencia"><span>01</span> Experiencia</a>
+          <a href="#proyectos"><span>02</span> Proyectos</a>
+          <a href="#stack"><span>03</span> Stack</a>
+          <a href="#educacion"><span>04</span> Formación</a>
           <a
-            class="btn btn-primary"
+            class="nav-cta"
             href="https://www.linkedin.com/in/martin-gustavo-kluck/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
-            </svg>
-            LinkedIn
-          </a>
-          <a
-            class="btn"
-            href="https://github.com/martinkluck"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1.03 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.22-.25-4.55-1.11-4.55-4.92a3.86 3.86 0 0 1 1.03-2.69 3.57 3.57 0 0 1 .1-2.64s.84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.37.84.4 1.8.1 2.64a3.84 3.84 0 0 1 1.03 2.69c0 3.82-2.34 4.66-4.57 4.91a2.39 2.39 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2" />
-            </svg>
-            GitHub
-          </a>
-          <a
-            class="btn"
-            href="https://gitlab.com/martinkluck05"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="m22.65 14.39-1.18-3.63a.5.5 0 0 0-.02-.05l-1.95-6a.46.46 0 0 0-.88 0l-1.95 6H7.33L5.38 4.71a.46.46 0 0 0-.88 0l-1.95 6a.5.5 0 0 0-.02.05L1.35 14.39a.93.93 0 0 0 .34 1.04L12 22.92l10.31-7.49a.93.93 0 0 0 .34-1.04" />
-            </svg>
-            GitLab
-          </a>
-          <a
-            class="btn"
-            href="https://twitter.com/mgkluck"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-            X
-          </a>
-          <a
-            class="btn"
-            href="https://www.twitch.tv/mgkluck"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M11.64 5.93h1.43v4.28h-1.43m3.93-4.28H17v4.28h-1.43M7 2 3.43 5.57v12.86h4.28V22l3.58-3.57h2.85L20.57 12V2m-1.43 9.29-2.85 2.85h-2.86l-2.5 2.5v-2.5H7.71V3.43h11.43Z" />
-            </svg>
-            Twitch
+            LinkedIn ↗
           </a>
         </nav>
-      </header>
+      </div>
+    </header>
+
+    <div class="page">
+      <section id="top" class="hero" aria-label="Presentación">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>En producción · Optimizando infra y DBs en YONT</span>
+            </div>
+
+            <div class="identity">
+              <img
+                class="avatar"
+                src="https://avatars.githubusercontent.com/u/7407717?v=4"
+                alt="Martin Gustavo Kluck"
+                width="84"
+                height="84"
+                loading="eager"
+                decoding="async"
+              />
+              <div>
+                <h1>Martin Gustavo Kluck</h1>
+                <p class="role-line">Backend &amp; DevOps Engineer · Buenos Aires, AR</p>
+              </div>
+            </div>
+
+            <p class="bio">
+              Más de <strong>11 años de experiencia</strong> (desde 2015) diseñando servicios backend, optimizando infraestructura y bases de datos, y construyendo productos web. Hoy enfocado en <strong>Go</strong>, <strong>Rust</strong>, <strong>Ruby on Rails</strong> y arquitecturas cloud, tras pasar por fintech y producto como Bitex, Blockchain.com y SeSocio. Fuera del código, me gustan los videojuegos.
+            </p>
+
+            <nav class="links" aria-label="Perfiles y redes">
+              <a
+                class="btn btn-primary"
+                href="https://www.linkedin.com/in/martin-gustavo-kluck/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
+                </svg>
+                LinkedIn
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/martinkluck"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1.03 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.22-.25-4.55-1.11-4.55-4.92a3.86 3.86 0 0 1 1.03-2.69 3.57 3.57 0 0 1 .1-2.64s.84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.37.84.4 1.8.1 2.64a3.84 3.84 0 0 1 1.03 2.69c0 3.82-2.34 4.66-4.57 4.91a2.39 2.39 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2" />
+                </svg>
+                GitHub
+              </a>
+              <a
+                class="btn"
+                href="https://gitlab.com/martinkluck05"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="m22.65 14.39-1.18-3.63a.5.5 0 0 0-.02-.05l-1.95-6a.46.46 0 0 0-.88 0l-1.95 6H7.33L5.38 4.71a.46.46 0 0 0-.88 0l-1.95 6a.5.5 0 0 0-.02.05L1.35 14.39a.93.93 0 0 0 .34 1.04L12 22.92l10.31-7.49a.93.93 0 0 0 .34-1.04" />
+                </svg>
+                GitLab
+              </a>
+              <a
+                class="btn"
+                href="https://twitter.com/mgkluck"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                X
+              </a>
+              <a
+                class="btn"
+                href="https://www.twitch.tv/mgkluck"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M11.64 5.93h1.43v4.28h-1.43m3.93-4.28H17v4.28h-1.43M7 2 3.43 5.57v12.86h4.28V22l3.58-3.57h2.85L20.57 12V2m-1.43 9.29-2.85 2.85h-2.86l-2.5 2.5v-2.5H7.71V3.43h11.43Z" />
+                </svg>
+                Twitch
+              </a>
+            </nav>
+          </div>
+
+          <aside class="spec-card" aria-label="Resumen técnico">
+            <div class="spec-bar">
+              <div class="spec-lights" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>profile.spec</span>
+            </div>
+            <div class="spec-stats">
+              <div class="stat">
+                <span class="stat-value">11+</span>
+                <span class="stat-label">Años exp.</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">6</span>
+                <span class="stat-label">Empresas</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">46+</span>
+                <span class="stat-label">Repos GitHub</span>
+              </div>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Rol actual</dt>
+                <dd>Back-end @ SOMOS YONT</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Foco core</dt>
+                <dd>Go · Rust · Rails · AWS</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Formación</dt>
+                <dd>Tec. Sup. Programación (UTN)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Idiomas</dt>
+                <dd>ES Nativo · EN Prof. · DE Básico</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
 
       <main>
-        <section id="experiencia" aria-labelledby="experience-heading">
-          <h2 id="experience-heading">Experiencia</h2>
+        <section id="experiencia" class="section-block" aria-labelledby="experience-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">01</span>
+            <h2 id="experience-heading">Experiencia profesional</h2>
+          </div>
+
           <ol class="timeline">
             {experiences.map((exp) => (
-              <li class="timeline-item">
-                <div class="timeline-head">
+              <li class={`timeline-item reveal-on-scroll ${exp.current ? 'is-current' : ''}`}>
+                <div class="timeline-top">
                   <div>
                     <h3>{exp.role}</h3>
-                    <span class="company">{exp.company}</span>
+                    <div class="company-row">
+                      <span class="company">{exp.company}</span>
+                      <span class="location-note">· {exp.location}</span>
+                    </div>
                   </div>
-                  <span class="tag">{exp.period}</span>
+                  <span class="period-badge">{exp.period}</span>
                 </div>
                 <p>{exp.summary}</p>
+                <div class="tags">
+                  {exp.tech.map((item) => (
+                    <span class="tag">{item}</span>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section id="proyectos" aria-labelledby="projects-heading">
-          <h2 id="projects-heading">Proyectos destacados</h2>
-          <div class="projects-grid">
+        <section id="proyectos" class="section-block" aria-labelledby="projects-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">02</span>
+            <h2 id="projects-heading">Proyectos destacados</h2>
+          </div>
+
+          <div class="projects-bento">
             {projects.map((p) => (
-              <article class="card">
+              <article
+                class={`project-card reveal-on-scroll ${
+                  p.layout === 'featured'
+                    ? 'is-featured'
+                    : p.layout === 'secondary'
+                      ? 'is-secondary'
+                      : ''
+                }`}
+              >
                 <div>
                   <div class="card-head">
                     <h3>
@@ -292,62 +409,158 @@ const personSchema = {
                         p.name
                       )}
                     </h3>
-                    <span class="tag">{p.visibility}</span>
+                    <span class={`tag ${p.layout === 'featured' ? 'tag-accent' : ''}`}>
+                      {p.visibility}
+                    </span>
                   </div>
                   <p>{p.description}</p>
+                  {p.highlights && (
+                    <ul class="featured-highlights">
+                      {p.highlights.map((h) => (
+                        <li>{h}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                <div class="tags">
-                  {p.tags.map((t) => (
-                    <span class="tag">{t}</span>
-                  ))}
+
+                <div class="project-footer">
+                  <span class="lang-pill">
+                    <span
+                      class={`lang-dot ${p.primaryLang === 'Rust' ? 'is-rust' : ''}`}
+                      aria-hidden="true"
+                    ></span>
+                    <span>{p.primaryLang}</span>
+                  </span>
+                  <div class="tags">
+                    {p.tags.map((t) => (
+                      <span class="tag">{t}</span>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="stack" aria-labelledby="stack-heading">
-          <h2 id="stack-heading">Stack y tecnologías</h2>
-          <div class="stack-groups">
-            {stackGroups.map((group) => (
-              <div class="stack-row">
-                <span class="stack-label">{group.label}</span>
-                <div class="tags">
-                  {group.items.map((item) => (
-                    <span class="tag">{item}</span>
-                  ))}
-                </div>
+        <section id="stack" class="section-block" aria-labelledby="stack-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">03</span>
+            <h2 id="stack-heading">Stack y arquitectura</h2>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack-card reveal-on-scroll">
+              <div class="stack-card-head">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="8" rx="2" />
+                  <rect x="2" y="13" width="20" height="8" rx="2" />
+                  <line x1="6" y1="7" x2="6.01" y2="7" />
+                  <line x1="6" y1="17" x2="6.01" y2="17" />
+                </svg>
+                <h3>Backend &amp; Sistemas</h3>
               </div>
-            ))}
+              <div class="tags">
+                {['Go', 'Rust', 'Ruby on Rails', 'Node.js', 'NestJS', 'TypeScript', 'Kotlin', 'PHP / Laravel'].map(
+                  (t) => (
+                    <span class="tag">{t}</span>
+                  ),
+                )}
+              </div>
+            </article>
+
+            <article class="stack-card reveal-on-scroll">
+              <div class="stack-card-head">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5" />
+                  <path d="m2 12 10 5 10-5" />
+                </svg>
+                <h3>Infraestructura &amp; Datos</h3>
+              </div>
+              <div class="tags">
+                {['AWS', 'Docker', 'PostgreSQL', 'SQLite', 'MySQL', 'SQL Server', 'MongoDB', 'GitHub / GitLab'].map(
+                  (t) => (
+                    <span class="tag">{t}</span>
+                  ),
+                )}
+              </div>
+            </article>
+
+            <article class="stack-card reveal-on-scroll">
+              <div class="stack-card-head">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <h3>Frontend &amp; Producto</h3>
+              </div>
+              <div class="tags">
+                {['Astro', 'Vue.js', 'React / Next.js', 'HTML5 / CSS3', 'APIs REST'].map((t) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+            </article>
           </div>
         </section>
 
-        <section id="educacion" aria-labelledby="education-heading">
-          <h2 id="education-heading">Educación e idiomas</h2>
+        <section id="educacion" class="section-block" aria-labelledby="education-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">04</span>
+            <h2 id="education-heading">Formación e idiomas</h2>
+          </div>
+
           <div class="edu-grid">
-            <article class="card">
+            <article class="edu-card reveal-on-scroll">
               <div class="card-head">
-                <h3>Universidad Tecnológica Nacional</h3>
-                <span class="tag">2013 – 2015</span>
+                <h3>Universidad Tecnológica Nacional (UTN)</h3>
+                <span class="period-badge">2013 – 2015</span>
               </div>
-              <p>Técnico Superior en Programación</p>
+              <p>Técnico Superior en Programación · Programación informática general.</p>
             </article>
-            <article class="card">
+
+            <article class="edu-card reveal-on-scroll">
               <div class="card-head">
                 <h3>Idiomas</h3>
               </div>
-              <div class="tags">
-                <span class="tag">Español (Nativo)</span>
-                <span class="tag">Inglés (Profesional)</span>
-                <span class="tag">Alemán (Básico)</span>
+              <div class="tags" style="margin-top:0.65rem;">
+                <span class="tag tag-accent">Español · Nativo</span>
+                <span class="tag">Inglés · Profesional</span>
+                <span class="tag">Alemán · Básico</span>
               </div>
             </article>
           </div>
         </section>
+
+        <aside class="cta-card reveal-on-scroll" aria-label="Contacto">
+          <div>
+            <h2>¿Hablamos de backend, infra o producto?</h2>
+            <p>
+              Podés ver mis proyectos públicos en GitHub o escribirme directo por LinkedIn.
+            </p>
+          </div>
+          <div class="links">
+            <a
+              class="btn btn-primary"
+              href="https://www.linkedin.com/in/martin-gustavo-kluck/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Conectar en LinkedIn ↗
+            </a>
+            <a
+              class="btn"
+              href="https://github.com/martinkluck"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver GitHub ↗
+            </a>
+          </div>
+        </aside>
       </main>
 
       <footer>
-        <span>© {new Date().getFullYear()} Martin Gustavo Kluck · Buenos Aires</span>
+        <span>© {new Date().getFullYear()} Martin Gustavo Kluck · Buenos Aires, AR</span>
         <a href="https://github.com/martinkluck" target="_blank" rel="noopener noreferrer">
           github.com/martinkluck
         </a>
