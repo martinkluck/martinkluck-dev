@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://martinkluck.dev/sitemap.xml
